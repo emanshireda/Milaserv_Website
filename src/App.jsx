@@ -14,12 +14,14 @@ import Sectors from './pages/Sectors';
 import FAQ from './pages/FAQ';
 import Blog from './pages/Blog';
 import ArticleDetail from './pages/ArticleDetail';
+import Careers from './pages/Careers';
 
 function Layout() {
   const { pathname, hash } = useLocation();
   const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
   const isContactPage = pathname === '/contact' || pathname === '/en/contact';
   const isFaqPage = pathname === '/faq' || pathname === '/en/faq';
+  const isCareersPage = pathname === '/careers' || pathname === '/en/careers';
 
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'ar';
@@ -74,7 +76,7 @@ function Layout() {
       <Navbar />
       <main id="main" tabIndex="-1">
         <Outlet />
-        {!isContactPage && !isFaqPage && <FinalCTA />}
+        {!isContactPage && !isFaqPage && !isCareersPage && <FinalCTA />}
       </main>
       <Footer />
     </>
@@ -101,6 +103,8 @@ export default function App() {
           <Route path="/en/blog" element={<Navigate to="/blog" replace />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<ArticleDetail />} />
+          <Route path="/careers" element={<Careers lang="ar" />} />
+          <Route path="/en/careers" element={<Careers lang="en" />} />
 
           {/* Fallback to home */}
           <Route path="*" element={<Navigate to="/" replace />} />

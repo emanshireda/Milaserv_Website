@@ -65,14 +65,6 @@
   color: var(--teal-bright);
 }
 
-.hero-eyebrow__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--teal-bright);
-  box-shadow: 0 0 10px var(--teal-bright);
-}
-
 .page-hero h1 {
   color: #fff;
   max-width: 16em;

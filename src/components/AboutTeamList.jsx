@@ -21,8 +21,8 @@ const leadersData = [
   {
     id: 'coo',
     index: '02',
-    nameAr: '[اسم رئيس العمليات]',
-    nameEn: 'Dr. Fathy ',
+    nameAr: 'د/ فتحي أحمد',
+    nameEn: 'Dr. Fathy Ahmed',
     roleAr: 'رئيس العمليات التشغيلية (COO)',
     roleEn: 'Chief Operating Officer (COO)',
     focusAr: 'انضباط التشغيل وجودة التنفيذ',
@@ -53,7 +53,7 @@ const leadersData = [
     index: '05',
     nameAr: 'أ/ أسامة الجندي',
     nameEn: 'Mr. Osama Elgendy',
-    roleAr: 'مدير الموارد البشرية (Human Resource Manager)',
+    roleAr: 'مدير الموارد البشرية (Human Resources Manager)',
     roleEn: 'Human Resources Manager',
     focusAr: 'بناء الكفاءات وثقافة العمل',
     focusEn: 'Talent & Culture',
@@ -66,7 +66,7 @@ const leadersData = [
   {
     id: 'commercial',
     index: '06',
-    nameAr: 'م/ محمد عزيز',
+    nameAr: 'م/ مُحمد عزيز',
     nameEn: 'Mr. Mohamed Aziz',
     roleAr: 'المدير التجاري (Commercial Manager)',
     roleEn: 'Commercial Manager',

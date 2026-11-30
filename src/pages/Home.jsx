@@ -249,7 +249,7 @@ export default function Home() {
                     {/* Sliding Content Area with entrance animation trigger */}
                     <div key={currentSlide} className="hero-slide-container hero-text-animate">
                         <div className="hero-eyebrow">
-                            <span className="hero-eyebrow__dot"></span>
+                            <span className="eyebrow-dot"></span>
                             <span>{banner.eyebrow}</span>
                         </div>
 
@@ -306,7 +306,7 @@ export default function Home() {
                             <p>تفاعل سنويًا.</p>
                         </li>
                         <li>
-                            <div><Counter target={4.7} decimals={1} /><span>/ 5</span></div>
+                            <div dir="ltr" className="stat-rating"><Counter target={4.7} decimals={1} /><span>/ 5</span></div>
                             <p>متوسط رضا العملاء.</p>
                         </li>
                         <li>

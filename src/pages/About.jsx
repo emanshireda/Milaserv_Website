@@ -157,7 +157,7 @@ export default function About() {
 
           <div className="about-hero-content hero-text-animate">
             <div className="hero-eyebrow">
-              <span className="hero-eyebrow__dot" />
+              <span className="eyebrow-dot" />
               <span>من نحن</span>
             </div>
 

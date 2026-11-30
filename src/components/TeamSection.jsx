@@ -21,11 +21,11 @@ const teamMembers = [
   },
   {
     name: 'أ/ أسامة الجندي',
-    role: 'مدير الموارد البشرية (Human Resource Manager)',
+    role: 'مدير الموارد البشرية (Human Resources Manager)',
     img: publicAsset('Images/Osama Elgendy.png'),
   },
   {
-    name: 'م/ محمد عزيز',
+    name: 'م/ مُحمد عزيز',
     role: 'المدير التجاري (Commercial Manager)',
     img: publicAsset('Images/Mohamed Aziz.png'),
   },

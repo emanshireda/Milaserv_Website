@@ -44,7 +44,7 @@ export default function ServicesEn() {
         <div className="page-hero__glow" aria-hidden="true" />
         <div className="container position-relative">
           <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link to="/en">Home</Link></li><li><span aria-current="page">Our Services</span></li></ol></nav>
-          <div className="hero-eyebrow"><span className="hero-eyebrow__dot" /><span>Managed remote teams for healthcare</span></div>
+          <div className="hero-eyebrow"><span className="eyebrow-dot" /><span>Managed remote teams for healthcare</span></div>
           <h1>Expand your operational capacity with managed remote teams.</h1>
           <div className="page-hero__intro">
             <p>Milaserv builds and manages specialist remote teams for healthcare organisations in Saudi Arabia and across the Gulf. Working as an extension of your team, we use clear procedures and defined performance indicators to improve efficiency and the customer experience.</p>

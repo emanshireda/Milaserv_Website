@@ -73,7 +73,7 @@ export default function ArticleDetail() {
                 <div className="blog-topo-layer" aria-hidden="true" />
                 <div className="position-relative" style={{ zIndex: 2 }}>
                   <span className="blog-eyebrow-pill">
-                    <span className="blog-eyebrow-dot" aria-hidden="true" />
+                    <span className="eyebrow-dot" aria-hidden="true" />
                     <span>{article.category}</span>
                   </span>
 

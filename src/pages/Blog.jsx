@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ARTICLES } from '../data/articles';
+import { EVENTS } from '../data/events';
 import { publicAsset } from '../utils/publicAsset';
 import '../styles/blog.css';
 
@@ -136,6 +137,47 @@ export default function Blog() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* EVENTS: the careers slider's "Show more" button links here (/blog#events) */}
+      <section className="blog-events-section" id="events">
+        <div className="container">
+          <div className="blog-events-head">
+            <span className="blog-eyebrow-pill">
+              <span className="blog-eyebrow-dot" aria-hidden="true" />
+              <span>الفعاليات</span>
+            </span>
+            <h2>أحدث الفعاليات</h2>
+          </div>
+          <div className="row g-4">
+            {EVENTS.map((item) => {
+              const ev = item.ar;
+              return (
+                <div className="col-md-6 col-lg-3" key={item.id}>
+                  <article className="blog-card">
+                    <div className="blog-card__media blog-event__media">
+                      {item.image ? (
+                        <img src={publicAsset(item.image)} alt={ev.title} loading="lazy" />
+                      ) : (
+                        <span className="blog-event__ph" aria-hidden="true"><i className="bi bi-calendar-event" /></span>
+                      )}
+                      <span className="blog-card__cat">{ev.category}</span>
+                    </div>
+                    <div className="blog-card__body">
+                      <div className="blog-card__meta">
+                        <i className="bi bi-calendar3" aria-hidden="true" />
+                        <span>{ev.date}</span>
+                        <span>• {ev.place}</span>
+                      </div>
+                      <h3>{ev.title}</h3>
+                      <p className="blog-card__excerpt">{ev.text}</p>
+                    </div>
+                  </article>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

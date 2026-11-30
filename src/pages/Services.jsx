@@ -46,7 +46,7 @@ export default function Services() {
           </nav>
 
           <div className="hero-eyebrow">
-            <span className="hero-eyebrow__dot"></span>
+            <span className="eyebrow-dot"></span>
             <span>منظومة متكاملة لتشغيل القطاع الصحي</span>
           </div>
 

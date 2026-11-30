@@ -156,7 +156,7 @@ export default function HomeEn() {
         <div className="hero__glow" aria-hidden="true" />
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div key={slide} className="hero-slide-container hero-text-animate">
-            <div className="hero-eyebrow"><span className="hero-eyebrow__dot" /><span>{hero.eyebrow}</span></div>
+            <div className="hero-eyebrow"><span className="eyebrow-dot" /><span>{hero.eyebrow}</span></div>
             <h1>{hero.title[0]}<br />{hero.title[1]}</h1>
             <div className="hero__intro"><p>{hero.description}</p></div>
           </div>

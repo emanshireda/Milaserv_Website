@@ -67,13 +67,6 @@
   margin-bottom: 14px;
 }
 
-.blog-eyebrow-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--blog-teal);
-}
-
 .blog-hero h1 {
   color: var(--blog-navy);
   font-size: clamp(1.9rem, 3.6vw, 2.85rem);

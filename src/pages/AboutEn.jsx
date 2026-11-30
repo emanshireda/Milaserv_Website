@@ -55,7 +55,7 @@ export default function AboutEn() {
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link to="/en">Home</Link></li><li><span aria-current="page">About Us</span></li></ol></nav>
           <div className="about-hero-content hero-text-animate">
-            <div className="hero-eyebrow"><span className="hero-eyebrow__dot" /><span>About Milaserv</span></div>
+            <div className="hero-eyebrow"><span className="eyebrow-dot" /><span>About Milaserv</span></div>
             <h1>Specialist teams for the business of healthcare.</h1>
             <div className="about-hero-paragraphs">
               <p>Milaserv provides outsourced operational support for healthcare organisations across Saudi Arabia and the Gulf. We build and manage dedicated remote teams that work as an extension of our clients’ organisations, helping improve efficiency and the customer experience.</p>

@@ -2271,11 +2271,29 @@ a {
   white-space: nowrap;
 }
 
-.hero .hero-eyebrow__dot {
-  width: 8px !important;
-  height: 8px !important;
-  background-color: #28c2ba !important;
+span.eyebrow-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50% !important;
+  background: #28c2ba;
+  animation: eyebrow-dot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes eyebrow-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(40, 194, 186, .6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(40, 194, 186, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-dot {
+    animation: none;
+  }
 }
 
 .hero h1 {
@@ -2440,6 +2458,10 @@ a {
   gap: 6px !important;
   margin-bottom: 6px !important;
 }
+
+.stats li .stat-rating { 
+  justify-content: flex-end !important;
+ }
 
 .stats li p {
   font-size: 0.9rem !important;

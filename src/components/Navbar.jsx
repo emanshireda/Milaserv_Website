@@ -36,9 +36,11 @@ export default function Navbar() {
           ? '/contact'
           : pathname === '/en/faq'
             ? '/faq'
-            : pathname === '/en/sectors'
-              ? `/sectors${hash}`
-              : '/'
+            : pathname === '/en/careers'
+              ? '/careers'
+              : pathname === '/en/sectors'
+                ? `/sectors${hash}`
+                : '/'
     : pathname;
   const englishPath = !isEnglish
     ? pathname === '/services'
@@ -49,9 +51,11 @@ export default function Navbar() {
           ? '/en/contact'
           : pathname === '/faq'
             ? '/en/faq'
-            : pathname === '/sectors'
-              ? `/en/sectors${hash}`
-              : '/en'
+            : pathname === '/careers'
+              ? '/en/careers'
+              : pathname === '/sectors'
+                ? `/en/sectors${hash}`
+                : '/en'
     : pathname;
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -284,7 +288,7 @@ export default function Navbar() {
 
                 {/* Regular Link: الوظائف*/}
                 <li className="nav-item">
-                  <Link className="nav-link" to={`${base}/#`} onClick={closeAll}>
+                  <Link className="nav-link" to={`${base}/careers`} onClick={closeAll}>
                     {isEnglish ? 'Careers' : 'الوظائف'}
                   </Link>
                 </li>

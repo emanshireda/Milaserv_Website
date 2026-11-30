@@ -374,7 +374,7 @@ export default function Sectors({ initialLang = 'ar' }) {
 
           <div className="sec-hero__content">
             <div className="hero-eyebrow">
-              <span className="hero-eyebrow__dot" />
+              <span className="eyebrow-dot" />
               <span>{content.eyebrow}</span>
             </div>
 
