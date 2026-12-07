@@ -1,5 +1,5 @@
 /* =========================================================
-   MilaServ Blog — FAQ Topographic Pattern + Frosted Cards
+   Milaserv Blog — FAQ Topographic Pattern + Frosted Cards
    ========================================================= */
 
 .blog-page {
@@ -209,7 +209,8 @@
 
 .blog-card__media {
   position: relative;
-  height: 265px; /* Taller banner space */
+  height: 265px;
+  /* Taller banner space */
   overflow: hidden;
   background: var(--blog-surface);
 }
@@ -223,7 +224,8 @@
 }
 
 .blog-card:hover .blog-card__media img {
-  transform: scale(1.03); /* Subtle, refined zoom */
+  transform: scale(1.03);
+  /* Subtle, refined zoom */
 }
 
 /* Smooth gradient overlay on the banner */
@@ -232,12 +234,10 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 24, 44, 0.08) 0%,
-    rgba(7, 139, 134, 0.14) 52%,
-    rgba(245, 249, 248, 0.92) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(7, 24, 44, 0.08) 0%,
+      rgba(7, 139, 134, 0.14) 52%,
+      rgba(245, 249, 248, 0.92) 100%);
 }
 
 .blog-card__cat {
@@ -457,12 +457,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(232, 246, 245, 0.18) 55%,
-    rgba(255, 255, 255, 0.72) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(232, 246, 245, 0.18) 55%,
+      rgba(255, 255, 255, 0.72) 100%);
 }
 
 /* Two-Column Reader Layout with Sticky Outline */
@@ -725,4 +723,34 @@
     position: relative;
     top: 0;
   }
+}
+
+.blog-events-section {
+  padding-block: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--blog-line);
+  scroll-margin-top: 90px;
+}
+
+.blog-events-head {
+  margin-bottom: 28px;
+}
+
+.blog-events-head h2 {
+  color: var(--blog-navy);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.blog-event__media {
+  background: linear-gradient(135deg, var(--blog-navy), var(--blog-teal));
+}
+
+.blog-event__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, .5);
+  font-size: 3rem;
 }

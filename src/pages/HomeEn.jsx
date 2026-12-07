@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 import PartnerLogos from '../components/PartnerLogos';
-import TeamSection from '../components/TeamSection';
+import ReviewsSection from '../components/ReviewsSection';
 
 const HEROES = [
   {
@@ -13,15 +13,15 @@ const HEROES = [
   },
   {
     image: 'Images/HeroBG2.png',
-    eyebrow: 'High quality and precise performance indicators',
-    title: ['Patient communications managed', 'with clear service standards'],
-    description: 'We manage patient communications across multiple channels, answer enquiries, coordinate appointments, and follow up requests and complaints while monitoring service quality and performance.',
+    eyebrow: 'Tangible Results, Proven Performance',
+    title: ['SAR 1.5 billion in total revenue', 'for one of our clients over four years'],
+    description: 'Through a dedicated telesales team and seamless CRM integration, we helped one of our healthcare clients grow revenue from SAR 100 million to SAR 800 million in just four years.',
   },
   {
     image: 'Images/HeroBG3.png',
-    eyebrow: 'A faster, more accurate revenue cycle',
-    title: ['Medical insurance operations', 'and authorisations'],
-    description: 'We support insurance eligibility checks, authorisations, claims follow-up and denial management to reduce administrative pressure.',
+    eyebrow: 'Fully Integrated Operational services',
+    title: ['Everything Your Healthcare Facility Needs', 'In One System'],
+    description: 'From customer care management and insurance operations to CRM and digital marketing, we provide specialized teams and connected solutions that adapt to your facility\'s needs and drive efficiency at every stage of operation.',
   },
 ];
 
@@ -325,7 +325,7 @@ export default function HomeEn() {
           </div>
         </div>
       </section>
-      <TeamSection isEnglish />
+      <ReviewsSection isEnglish />
     </div>
   );
 }

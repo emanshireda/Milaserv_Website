@@ -1,22 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { publicAsset } from '../utils/publicAsset';
 import '../styles/sectors.css';
 
 const SECTOR_MEDIA = {
   heroBanner:
     'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=2000&q=85',
   hospitals:
-    './Images/hospital.jpg',
+    publicAsset('Images/hospital.jpg'),
   multiBranch:
     'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85',
   labs:
     'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1400&q=85',
   pharmacies:
-    './Images/Phramcy.jpg',
+    publicAsset('Images/Phramcy.jpg'),
   healthtech:
     'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85',
   telemedicine:
-    './Images/healthcare.jpg',
+    publicAsset('Images/healthcare.jpg'),
 };
 
 const SECTORS_DATA = {
@@ -30,7 +31,7 @@ const SECTORS_DATA = {
     introOne:
       'لكل منشأة صحية متطلبات تشغيلية تختلف باختلاف طبيعة خدماتها وحجم أعمالها، من إدارة تواصل المرضى وتنظيم المواعيد إلى متابعة الطلبات والعمليات الإدارية.',
     introTwo:
-      'في ميلا سيرف، نوفر فرق عمل متخصصة عن بعد لدعم المستشفيات والمراكز والمجمعات الطبية والمختبرات والصيدليات ومنصات الرعاية الصحية ومزودي خدمات الطب الاتصالي في المملكة العربية السعودية ودول الخليج.',
+      'في ميلاسيرف، نوفر فرق عمل متخصصة عن بعد لدعم المستشفيات والمراكز والمجمعات الطبية والمختبرات والصيدليات ومنصات الرعاية الصحية ومزودي خدمات الطب الاتصالي في المملكة العربية السعودية ودول الخليج.',
     ctaPrimary: 'احجز استشارة مجانية',
     ctaSecondary: 'استعراض القطاعات',
     scopeHeading: 'كيف ندعم عمليات منشأتك؟',

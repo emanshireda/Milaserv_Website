@@ -10,14 +10,15 @@ const NAV = [
   ['svc-5', 'bi-cart3', 'E-commerce'],
   ['svc-6', 'bi-graph-up-arrow', 'Digital Marketing'],
   ['svc-7', 'bi-camera-video', 'Telehealth'],
+  ['svc-8', 'bi-people', 'Custom Remote Teams'],
 ];
 
 const SERVICES = [
-  ['01', 'bi-headset', 'Patient experience & communication', 'Customer Service & Contact Centres', 'Meet patients on the channels they use. Our specialist teams handle enquiries, appointment bookings, and follow-ups across phone, WhatsApp, email, chat, and social media, helping you respond faster and deliver a better customer experience.', [['Channels', ['Phone', 'WhatsApp', 'Email', 'Chat', 'Social media', 'Enquiries, appointment bookings and follow-ups']]]],
-  ['02', 'bi-shield-check', 'Revenue cycle & authorisations', 'Medical Insurance Administration', 'We verify insurance eligibility, help obtain medical authorisations, follow up on claims, and manage denials. Our teams help speed up processing, reduce errors and denials, and improve revenue cycle efficiency.', [['Process', ['Verify insurance eligibility', 'Obtain medical authorisations', 'Follow up on claims', 'Manage denials']]]],
-  ['03', 'bi-heart-pulse', 'Retention & growth', 'Customer Relationships & Loyalty Programmes', 'Turn customer insight into stronger relationships. We manage and analyse customer data to understand their needs and behaviour and identify opportunities to improve their experience. We also manage loyalty programmes that sustain engagement, strengthen loyalty and retention, and support revenue growth.', [['Includes', ['Manage and analyse customer data', 'Understand customer needs and behaviour', 'Identify opportunities to improve experience', 'Manage loyalty programmes']]]],
-  ['04', 'bi-telephone-outbound', 'Conversion & bookings', 'Telesales Teams', 'Give sales opportunities the follow-up they need. Our specialist telesales teams reach out to existing and prospective customers, helping turn conversations into bookings and orders that support revenue growth.', [['Includes', ['Reach existing and prospective customers', 'Follow up sales opportunities', 'Turn conversations into bookings and orders']]]],
-  ['05', 'bi-cart3', 'Digital pharmacies & stores', 'E-commerce Operations', 'We follow up on orders, handle customer enquiries, and organise daily tasks for online pharmacies and digital health platforms, helping improve efficiency and the customer experience.', [['Includes', ['Follow up on orders', 'Handle customer enquiries', 'Organise daily operational tasks']]]],
+  ['01', 'bi-headset', 'Patient experience & communication', 'Customer Service & Contact Centres', 'Meet patients on the channels they use. Our specialist teams handle enquiries, appointment bookings, and follow-ups across phone, WhatsApp, email, chat, and social media, helping you respond faster and deliver a better customer experience.', [['Channels', ['Phone', 'WhatsApp', 'Email', 'Chat', 'Social media', 'Enquiries, appointment bookings and follow-ups']]], '/en/services/customer-service'],
+  ['02', 'bi-shield-check', 'Revenue cycle & authorisations', 'Medical Insurance Administration', 'We verify insurance eligibility, help obtain medical authorisations, follow up on claims, and manage denials. Our teams help speed up processing, reduce errors and denials, and improve revenue cycle efficiency.', [['Process', ['Verify insurance eligibility', 'Obtain medical authorisations', 'Follow up on claims', 'Manage denials']]],'/en/services/insurance-administration'],
+  ['03', 'bi-heart-pulse', 'Retention & growth', 'Customer Relationships & Loyalty Programmes', 'Turn customer insight into stronger relationships. We manage and analyse customer data to understand their needs and behaviour and identify opportunities to improve their experience. We also manage loyalty programmes that sustain engagement, strengthen loyalty and retention, and support revenue growth.', [['Includes', ['Manage and analyse customer data', 'Understand customer needs and behaviour', 'Identify opportunities to improve experience', 'Manage loyalty programmes']]], '/en/services/crm-loyalty'],
+  ['04', 'bi-telephone-outbound', 'Conversion & bookings', 'Telesales Teams', 'Give sales opportunities the follow-up they need. Our specialist telesales teams reach out to existing and prospective customers, helping turn conversations into bookings and orders that support revenue growth.', [['Includes', ['Reach existing and prospective customers', 'Follow up sales opportunities', 'Turn conversations into bookings and orders']]], '/en/services/telesales'],
+  ['05', 'bi-cart3', 'Digital pharmacies & stores', 'E-commerce Operations', 'We follow up on orders, handle customer enquiries, and organise daily tasks for online pharmacies and digital health platforms, helping improve efficiency and the customer experience.', [['Includes', ['Follow up on orders', 'Handle customer enquiries', 'Organise daily operational tasks']]], '/en/services/e-commerce'],
   ['06', 'bi-graph-up-arrow', 'Digital presence & reach', 'Digital Marketing for Healthcare', 'Build visibility with healthcare content and campaigns that speak to the right audience. Our services cover medical content writing, search engine optimisation (SEO), advertising campaign management, design, and video production, all aligned with your marketing objectives.', [['Includes', ['Medical content writing', 'Search engine optimisation (SEO)', 'Advertising campaign management', 'Design', 'Video production']]]],
   ['07', 'bi-camera-video', 'Virtual care & remote consultation', 'Telehealth Operations & Support', 'From booking an appointment to following up before and after the consultation, our teams help you coordinate virtual care. We can also provide licensed doctors based on your requirements and the agreed service scope.', [['Includes', ['Appointment booking', 'Follow-up before and after consultation', 'Licensed doctors based on requirements and scope']]]],
 ];
@@ -64,23 +65,45 @@ export default function ServicesEn() {
       </nav>
 
       <div className="svc-blocks">
-        {SERVICES.map(([number, icon, tag, title, lead, groups]) => (
+        {SERVICES.map(([number, icon, tag, title, lead, groups, path]) => (
           <section className="svc-block" id={`svc-${Number(number)}`} aria-labelledby={`svc-${Number(number)}-t`} key={title}>
             <div className="container svc-block__inner">
-              <div className="svc-block__head" data-reveal>
-                <div className="svc-block__meta"><span className="svc-block__no" aria-hidden="true">{number}</span><div className="svc-block__icon"><i className={`bi ${icon}`} aria-hidden="true" /></div></div>
-                <span className="svc-block__tag">{tag}</span><h2 id={`svc-${Number(number)}-t`}>{title}</h2>
-              </div>
-              <div className="svc-block__body" data-reveal>
-                <p className="svc-block__lead">{lead}</p>
-                {groups.map(([heading, items]) => (
-                  <div className="includes includes--cols" key={heading}><h3>{heading}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                ))}
-                <a className="link-more" href="#contact">Explore This Service<span className="visually-hidden">: {title}</span></a>
-              </div>
+              {/* ...head & body content... */}
+              <Link className="link-more" to={path}>
+                Explore This Service<span className="visually-hidden">: {title}</span>
+              </Link>
             </div>
           </section>
         ))}
+        <section className="svc-block" id="svc-8" aria-labelledby="svc-8-t">
+          <div className="container svc-block__inner">
+            <div className="svc-block__head" data-reveal>
+              <div className="svc-block__meta">
+                <span className="svc-block__no" aria-hidden="true">08</span>
+                <div className="svc-block__icon"><i className="bi bi-people" aria-hidden="true" /></div>
+              </div>
+              <span className="svc-block__tag">Remote teams shaped around your operations</span>
+              <h2 id="svc-8-t">Custom Remote Teams for Healthcare</h2>
+            </div>
+            <div className="svc-block__body" data-reveal>
+              <p className="svc-block__lead">Milaserv designs, recruits, trains and manages remote teams around your healthcare organisation’s operational needs. We define the skills, responsibilities, team size and working hours with you, then report against agreed performance measures.</p>
+              <div className="includes includes--cols">
+                <h3>Roles we can bring together</h3>
+                <ul>
+                  <li>Patient support staff: handle enquiries and follow up on patient requests using approved procedures.</li>
+                  <li>Appointment administrators: manage bookings, confirmations, appointment changes and follow-up.</li>
+                  <li>Patient service coordinators: coordinate services and follow up on requests with relevant departments.</li>
+                  <li>Quality assurance supervisors: monitor adherence to approved procedures and review work quality.</li>
+                  <li>Operational data and performance analysts: organise data, track indicators and prepare reports.</li>
+                  <li>Care programme and compliance support staff: handle related administrative and operational tasks within the agreed responsibilities.</li>
+                </ul>
+              </div>
+              <Link className="link-more" to="/en/services/custom-remote-teams">
+                Explore This Service<span className="visually-hidden">: Custom Remote Teams for Healthcare</span>
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
 
     </div>

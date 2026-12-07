@@ -5,6 +5,12 @@ import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Services from './pages/Services';
+import CustomerServicePage from './pages/CustomerServicePage';
+import InsuranceAdministrationPage from './pages/InsuranceAdministrationPage';
+import CrmLoyaltyPage from './pages/CrmLoyaltyPage';
+import TelesalesPage from './pages/TelesalesPage';
+import EcommerceOperationsPage from './pages/EcommerceOperationsPage';
+import CustomRemoteTeamsPage from './pages/CustomRemoteTeamsPage';
 import About from './pages/About';
 import ContactForm from './components/ContactForm';
 import HomeEn from './pages/HomeEn';
@@ -15,6 +21,8 @@ import FAQ from './pages/FAQ';
 import Blog from './pages/Blog';
 import ArticleDetail from './pages/ArticleDetail';
 import Careers from './pages/Careers';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+
 
 function Layout() {
   const { pathname, hash } = useLocation();
@@ -22,6 +30,13 @@ function Layout() {
   const isContactPage = pathname === '/contact' || pathname === '/en/contact';
   const isFaqPage = pathname === '/faq' || pathname === '/en/faq';
   const isCareersPage = pathname === '/careers' || pathname === '/en/careers';
+  const isStandaloneServicePage =
+    pathname === '/services/custom-remote-teams' ||
+    pathname === '/en/services/custom-remote-teams' ||
+    pathname === '/services/telesales' ||
+    pathname === '/en/services/telesales' ||
+    pathname === '/services/e-commerce' ||
+    pathname === '/en/services/e-commerce';
 
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'ar';
@@ -76,7 +91,7 @@ function Layout() {
       <Navbar />
       <main id="main" tabIndex="-1">
         <Outlet />
-        {!isContactPage && !isFaqPage && !isCareersPage && <FinalCTA />}
+        {!isContactPage && !isFaqPage && !isCareersPage && !isStandaloneServicePage && <FinalCTA />}
       </main>
       <Footer />
     </>
@@ -94,6 +109,18 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/en" element={<HomeEn />} />
           <Route path="/en/services" element={<ServicesEn />} />
+          <Route path="/services/customer-service" element={<CustomerServicePage initialLang="ar" />} />
+          <Route path="/en/services/customer-service" element={<CustomerServicePage initialLang="en" />} />
+          <Route path="/services/insurance-administration" element={<InsuranceAdministrationPage initialLang="ar" />} />
+          <Route path="/en/services/insurance-administration" element={<InsuranceAdministrationPage initialLang="en" />} />
+          <Route path="/services/crm-loyalty" element={<CrmLoyaltyPage initialLang="ar" />} />
+          <Route path="/en/services/crm-loyalty" element={<CrmLoyaltyPage initialLang="en" />} />
+          <Route path="/services/telesales" element={<TelesalesPage initialLang="ar" />} />
+          <Route path="/en/services/telesales" element={<TelesalesPage initialLang="en" />} />
+          <Route path="/services/e-commerce" element={<EcommerceOperationsPage initialLang="ar" />} />
+          <Route path="/en/services/e-commerce" element={<EcommerceOperationsPage initialLang="en" />} />
+          <Route path="/services/custom-remote-teams" element={<CustomRemoteTeamsPage initialLang="ar" />} />
+          <Route path="/en/services/custom-remote-teams" element={<CustomRemoteTeamsPage initialLang="en" />} />
           <Route path="/en/contact" element={<ContactForm />} />
           <Route path="/en/about" element={<AboutEn />} />
           <Route path="/sectors" element={<Sectors />} />
@@ -105,6 +132,10 @@ export default function App() {
           <Route path="/blog/:slug" element={<ArticleDetail />} />
           <Route path="/careers" element={<Careers lang="ar" />} />
           <Route path="/en/careers" element={<Careers lang="en" />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage initialLang="ar" defaultTab="privacy" />} />
+          <Route path="/en/privacy" element={<PrivacyPolicyPage initialLang="en" defaultTab="privacy" />} />
+          <Route path="/terms" element={<PrivacyPolicyPage initialLang="ar" defaultTab="terms" />} />
+          <Route path="/en/terms" element={<PrivacyPolicyPage initialLang="en" defaultTab="terms" />} />
 
           {/* Fallback to home */}
           <Route path="*" element={<Navigate to="/" replace />} />

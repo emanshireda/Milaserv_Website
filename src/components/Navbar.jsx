@@ -1,16 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 
-const SERVICES_LINKS = [
-  { to: '/services#svc-1', label: 'خدمة العملاء ومراكز الاتصال' },
-  { to: '/services#svc-2', label: 'إدارة العمليات التأمينية' },
-  { to: '/services#svc-3', label: 'إدارة علاقات المرضى وبرامج الولاء' },
-  { to: '/services#svc-4', label: 'فرق مبيعات هاتفية' },
-  { to: '/services#svc-5', label: 'إدارة عمليات التجارة الإلكترونية' },
+const SERVICES_LINKS_AR = [
+  { to: '/services/customer-service', label: 'خدمة العملاء ومراكز الاتصال' },
+  { to: '/services/insurance-administration', label: 'إدارة العمليات التأمينية' },
+  { to: '/services/crm-loyalty', label: 'إدارة علاقات المرضى وبرامج الولاء' },
+  { to: '/services/telesales', label: 'فرق مبيعات هاتفية' },
+  { to: '/services/e-commerce', label: 'إدارة عمليات التجارة الإلكترونية' },
   { to: '/services#svc-6', label: 'التسويق الرقمي' },
   { to: '/services#svc-7', label: 'الاستشارات الطبية عن بُعد' },
+  { to: '/services/custom-remote-teams', label: 'فرق العمل عن بُعد المخصصة' },
+];
+
+const SERVICES_LINKS_EN = [
+  { to: '/en/services/customer-service', label: 'Customer Service & Contact Centres' },
+  { to: '/en/services/insurance-administration', label: 'Medical Insurance Administration' },
+  { to: '/en/services/crm-loyalty', label: 'Customer Relationships & Loyalty' },
+  { to: '/en/services/telesales', label: 'Telesales Teams' },
+  { to: '/en/services/e-commerce', label: 'E-commerce Operations' },
+  { to: '/en/services#svc-6', label: 'Digital Marketing' },
+  { to: '/en/services#svc-7', label: 'Telehealth Operations & Support' },
+  { to: '/en/services/custom-remote-teams', label: 'Custom Remote Teams' },
 ];
 
 const SECTORS_LINKS_AR = [
@@ -22,41 +33,35 @@ const SECTORS_LINKS_AR = [
   { to: '/sectors#telemedicine', label: 'مزودو خدمات الطب الاتصالي' },
 ];
 
+const SECTORS_LINKS_EN = [
+  { to: '/en/sectors#hospitals', label: 'Hospitals' },
+  { to: '/en/sectors#multi-branch', label: 'Medical Centres & Polyclinics' },
+  { to: '/en/sectors#labs', label: 'Medical Laboratories' },
+  { to: '/en/sectors#pharmacies', label: 'Pharmacies' },
+  { to: '/en/sectors#healthtech', label: 'Digital Health Platforms' },
+  { to: '/en/sectors#telemedicine', label: 'Telehealth Providers' },
+];
+
 export default function Navbar() {
   const { pathname, hash } = useLocation();
   const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
   const base = isEnglish ? '/en' : '';
   const isFaqPage = pathname === '/faq' || pathname === '/en/faq';
+
   const arabicPath = isEnglish
-    ? pathname === '/en/services'
-      ? '/services'
-      : pathname === '/en/about'
-        ? '/about'
-        : pathname === '/en/contact'
-          ? '/contact'
-          : pathname === '/en/faq'
-            ? '/faq'
-            : pathname === '/en/careers'
-              ? '/careers'
-              : pathname === '/en/sectors'
-                ? `/sectors${hash}`
-                : '/'
+    ? pathname.startsWith('/en/sectors')
+      ? `/sectors${hash}`
+      : pathname.replace(/^\/en(?=\/|$)/, '') || '/'
     : pathname;
+
   const englishPath = !isEnglish
-    ? pathname === '/services'
-      ? '/en/services'
-      : pathname === '/about'
-        ? '/en/about'
-        : pathname === '/contact'
-          ? '/en/contact'
-          : pathname === '/faq'
-            ? '/en/faq'
-            : pathname === '/careers'
-              ? '/en/careers'
-              : pathname === '/sectors'
-                ? `/en/sectors${hash}`
-                : '/en'
+    ? pathname.startsWith('/sectors')
+      ? `/en/sectors${hash}`
+      : pathname === '/'
+        ? '/en'
+        : `/en${pathname}`
     : pathname;
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,9 +103,11 @@ export default function Navbar() {
     setMobileOpen(false);
   };
 
+  const serviceItems = isEnglish ? SERVICES_LINKS_EN : SERVICES_LINKS_AR;
+  const sectorItems = isEnglish ? SECTORS_LINKS_EN : SECTORS_LINKS_AR;
+
   return (
     <>
-      {/* Scoped styles directly inside Navbar so they are guaranteed to load */}
       <style>{`
         .ms-nav-item {
           position: relative !important;
@@ -178,7 +185,7 @@ export default function Navbar() {
           <nav className="navbar navbar-expand-xl navbar-pill">
             {/* Brand / Logo */}
             <Link className="brand" to={`${base}/#top`} onClick={closeAll}>
-              <img src={publicAsset('Images/Logo.png')} alt="MilaServ" height="42" width="42" />
+              <img src={publicAsset('Images/Logo.png')} alt="Milaserv" height="42" width="42" />
               <span>Milaserv</span>
             </Link>
 
@@ -197,8 +204,7 @@ export default function Navbar() {
             {/* Navbar Links */}
             <div className={`collapse navbar-collapse ${mobileOpen ? 'show' : ''}`} id="mainNav">
               <ul className="navbar-nav mx-xl-auto align-items-xl-center gap-2 gap-xl-4">
-
-                {/* Dropdown 1: services */}
+                {/* Dropdown 1: Services */}
                 <li className={`ms-nav-item ${openDropdown === 'services' ? 'is-open' : ''}`}>
                   <button
                     className="btn nav-link dropdown-custom p-0 border-0 bg-transparent"
@@ -211,15 +217,7 @@ export default function Navbar() {
                   </button>
                   {openDropdown === 'services' && (
                     <ul className="ms-dropdown-menu" role="menu">
-                      {(isEnglish ? [
-                        { to: '/en/services#svc-1', label: 'Customer Service & Contact Centres' },
-                        { to: '/en/services#svc-2', label: 'Medical Insurance Administration' },
-                        { to: '/en/services#svc-3', label: 'Customer Relationships & Loyalty' },
-                        { to: '/en/services#svc-4', label: 'Telesales Teams' },
-                        { to: '/en/services#svc-5', label: 'E-commerce Operations' },
-                        { to: '/en/services#svc-6', label: 'Digital Marketing' },
-                        { to: '/en/services#svc-7', label: 'Telehealth Operations & Support' },
-                      ] : SERVICES_LINKS).map((item) => (
+                      {serviceItems.map((item) => (
                         <li key={item.to} role="none">
                           <Link
                             className="ms-dropdown-item"
@@ -235,8 +233,7 @@ export default function Navbar() {
                   )}
                 </li>
 
-
-                {/* Dropdown 2: القطاعات */}
+                {/* Dropdown 2: Sectors */}
                 <li className={`ms-nav-item ${openDropdown === 'sectors' ? 'is-open' : ''}`}>
                   <button
                     className="btn nav-link dropdown-custom p-0 border-0 bg-transparent"
@@ -249,14 +246,7 @@ export default function Navbar() {
                   </button>
                   {openDropdown === 'sectors' && (
                     <ul className="ms-dropdown-menu" role="menu">
-                      {(isEnglish ? [
-                        { to: '/en/sectors#hospitals', label: 'Hospitals' },
-                        { to: '/en/sectors#multi-branch', label: 'Medical Centres & Polyclinics' },
-                        { to: '/en/sectors#labs', label: 'Medical Laboratories' },
-                        { to: '/en/sectors#pharmacies', label: 'Pharmacies' },
-                        { to: '/en/sectors#healthtech', label: 'Digital Health Platforms' },
-                        { to: '/en/sectors#telemedicine', label: 'Telehealth Providers' },
-                      ] : SECTORS_LINKS_AR).map((item) => (
+                      {sectorItems.map((item) => (
                         <li key={item.to} role="none">
                           <Link
                             className="ms-dropdown-item"
@@ -272,28 +262,28 @@ export default function Navbar() {
                   )}
                 </li>
 
-                {/* Regular Link: عن ميلاسيرف*/}
+                {/* Regular Link: About */}
                 <li className="nav-item">
                   <Link className="nav-link" to={`${base}/about`} onClick={closeAll}>
                     {isEnglish ? 'About Us' : 'عن ميلاسيرف'}
                   </Link>
                 </li>
 
-                {/* Regular Link: المدونة*/}
+                {/* Regular Link: Blog */}
                 <li className="nav-item">
                   <Link className="nav-link" to={`${base}/blog`} onClick={closeAll}>
                     {isEnglish ? 'Blog' : 'المدونة'}
                   </Link>
                 </li>
 
-                {/* Regular Link: الوظائف*/}
+                {/* Regular Link: Careers */}
                 <li className="nav-item">
                   <Link className="nav-link" to={`${base}/careers`} onClick={closeAll}>
                     {isEnglish ? 'Careers' : 'الوظائف'}
                   </Link>
                 </li>
 
-                {/* Regular Link: الأسئلة الشائعة*/}
+                {/* Regular Link: FAQs */}
                 <li className="nav-item">
                   <Link className="nav-link" to={`${base}/faq`} onClick={closeAll}>
                     {isEnglish ? 'FAQs' : 'الأسئلة الشائعة'}
@@ -301,9 +291,13 @@ export default function Navbar() {
                 </li>
               </ul>
 
-              {/* Pill Action Button */}
+              {/* Pill Action Button + Language Switcher */}
               <div className="d-flex align-items-center gap-2 ms-xl-2">
-                <Link to={isFaqPage ? `${base}/contact` : '#contact'} className="btn btn-brand btn-pill-cta" onClick={closeAll}>
+                <Link
+                  to={isFaqPage ? `${base}/contact` : '#contact'}
+                  className="btn btn-brand btn-pill-cta"
+                  onClick={closeAll}
+                >
                   <span>{isEnglish ? 'Book a Consultation' : 'احجز استشارة'}</span>
                   <span className="btn-pill-circle" aria-hidden="true">
                     <i className={`bi ${isEnglish ? 'bi-arrow-up-right' : 'bi-arrow-up-left'}`}></i>

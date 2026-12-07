@@ -48,7 +48,7 @@ export default function Footer() {
             <li><Link to={`${base}/#${isEnglish ? 'process' : 'how'}`}>{isEnglish ? 'How We Work' : 'كيف نعمل؟'}</Link></li>
             <li><Link to={`${base}/sectors`}>{isEnglish ? 'Sectors' : 'القطاعات'}</Link></li>
             <li><Link to={`${base}/#why`}>{isEnglish ? 'Why Milaserv' : 'لماذا ميلاسيرف؟'}</Link></li>
-            <li><a href="https://milaserv.com/ar/privacy-policy" target="_blank" rel="noopener">{isEnglish ? 'Privacy Policy' : 'سياسة الخصوصية'}</a></li>
+            <li><Link to={`${base}/privacy`}>{isEnglish ? 'Privacy Policy' : 'سياسة الخصوصية'}</Link></li>
           </ul>
         </div>
         <div className="col-6 col-lg-3">
@@ -71,6 +71,10 @@ export default function Footer() {
             <li><a href="https://www.linkedin.com/company/milaserv-company/" target="_blank" rel="noopener">LinkedIn</a>
             </li>
             <li><a href="https://www.instagram.com/milaserv.eg/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://x.com/milaserv" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://www.youtube.com/@Milaserv" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.snapchat.com/@milaserv.eg" target="_blank" rel="noopener">Snapchat</a></li>
+            <li><a href="https://www.tiktok.com/@milaserv.eg?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">TikTok</a></li>
           </ul>
         </div>
       </div>

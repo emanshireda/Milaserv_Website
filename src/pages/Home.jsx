@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 import PartnerLogos from '../components/PartnerLogos';
-import TeamSection from '../components/TeamSection';
+import ReviewsSection from '../components/ReviewsSection';
 
 const HERO_BANNERS = [
     {
@@ -15,16 +15,16 @@ const HERO_BANNERS = [
     {
         id: 2,
         image: publicAsset('Images/HeroBG2.png'),
-        eyebrow: 'جودة عالية ومؤشرات أداء دقيقة',
-        titleLines: ['4 سنوات من التميز التشغيلي', 'في مراكز الاتصال وتجربة العملاء'],
-        description: 'نتولى إدارة تواصل المرضى عبر قنوات الاتصال المختلفة، والرد على استفساراتهم، وتنسيق المواعيد، ومتابعة الطلبات والشكاوى، مع مراقبة جودة الخدمة وقياس الأداء وفق إجراءات المنشأة.',
+        eyebrow: 'نتائج ملموسة تعكس كفاءة الأداء',
+        titleLines: ['1.5 مليار ريال إيرادات ','لأحد عملائنا خلال أربع سنوات'],
+        description: 'من خلال فريق متخصص في المبيعات الهاتفية، وتكامل فعّال مع أنظمة إدارة علاقات العملاء (CRM)، ساهمنا في دعم نمو إيرادات أحد عملائنا في القطاع الصحي من 100 مليون إلى 800 مليون ريال خلال أربع سنوات.',
     },
     {
         id: 3,
         image: publicAsset('Images/HeroBG3.png'),
-        eyebrow: 'دورة إيرادات أسرع وأكثر دقة',
-        titleLines: ['إدارة العمليات التأمينية', 'والموافقات الطبية'],
-        description: 'نضمن سرعة التحقق من أهلية التأمين والحصول على الموافقات ومتابعة المطالبات للحد من حالات الرفض.',
+        eyebrow: 'خدمات تشغيلية متكاملة',
+        titleLines: ['كل ما تحتاجه منشأتك الصحية', 'في منظومة واحدة'],
+        description: 'من إدارة مراكز الاتصال والعمليات التأمينية إلى إدارة علاقات العملاء والتسويق الرقمي، نوفر فرقًا متخصصة وحلولًا مترابطة تتكامل مع احتياجات منشأتك، وتدعم كفاءة عملياتها في مختلف مراحل التشغيل.'
     },
 ];
 
@@ -641,8 +641,8 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ================= TEAM SECTION (NEW) ================= */}
-            <TeamSection />
+            <ReviewsSection />
+
         </>
     );
 }

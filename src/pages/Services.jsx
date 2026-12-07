@@ -10,6 +10,7 @@ const SERVICES_NAV = [
   { id: 'svc-5', icon: 'bi-cart3', label: 'التجارة الإلكترونية' },
   { id: 'svc-6', icon: 'bi-graph-up-arrow', label: 'التسويق الرقمي' },
   { id: 'svc-7', icon: 'bi-camera-video', label: 'الاستشارات عن بُعد' },
+  { id: 'svc-8', icon: 'bi-people', label: 'فرق العمل المخصصة' },
 ];
 
 export default function Services() {
@@ -113,7 +114,9 @@ export default function Services() {
                   <li>إدارة الاستفسارات وحجز المواعيد والمتابعة</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: مركز الاتصال الطبي وخدمة العملاء</span></a>
+              <Link className="link-more" to="/services/customer-service">
+                اكتشف الخدمة<span className="visually-hidden">: مركز الاتصال الطبي وخدمة العملاء</span>
+              </Link>
             </div>
           </div>
         </section>
@@ -140,7 +143,9 @@ export default function Services() {
                   <li>التعامل مع حالات الرفض</li>
                 </ol>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: إدارة العمليات التأمينية</span></a>
+             <Link className="link-more" to="/services/insurance-administration">
+                اكتشف الخدمة<span className="visually-hidden">: إدارة العمليات التأمينية</span>
+              </Link>
             </div>
           </div>
         </section>
@@ -167,7 +172,9 @@ export default function Services() {
                   <li>برامج الولاء ودعم الاحتفاظ بالعملاء</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: إدارة علاقات العملاء وبرامج الولاء</span></a>
+             <Link className="link-more" to="/services/crm-loyalty">
+                اكتشف الخدمة<span className="visually-hidden">: إدارة علاقات العملاء وبرامج الولاء</span>
+              </Link>
             </div>
           </div>
         </section>
@@ -193,7 +200,7 @@ export default function Services() {
                   <li>تحويلها إلى حجوزات وطلبات فعلية</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: فرق المبيعات الهاتفية (Telesales)</span></a>
+              <Link className="link-more" to="/services/telesales">اكتشف الخدمة<span className="visually-hidden">: فرق المبيعات الهاتفية (Telesales)</span></Link>
             </div>
           </div>
         </section>
@@ -219,7 +226,7 @@ export default function Services() {
                   <li>تنظيم المهام التشغيلية</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: تعهيد عمليات التجارة الإلكترونية</span></a>
+              <Link className="link-more" to="/services/e-commerce">اكتشف الخدمة<span className="visually-hidden">: تعهيد عمليات التجارة الإلكترونية</span></Link>
             </div>
           </div>
         </section>
@@ -274,6 +281,38 @@ export default function Services() {
                 </ul>
               </div>
               <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: إدارة خدمات الاستشارات الطبية عن بُعد</span></a>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 */}
+        <section className="svc-block" id="svc-8" aria-labelledby="svc-8-t">
+          <div className="container svc-block__inner">
+            <div className="svc-block__head" data-reveal>
+              <div className="svc-block__meta">
+                <span className="svc-block__no" aria-hidden="true">08</span>
+                <div className="svc-block__icon"><i className="bi bi-people" aria-hidden="true"></i></div>
+              </div>
+              <span className="svc-block__tag">فرق تشغيلية مصممة حسب احتياجك</span>
+              <h2 id="svc-8-t">فرق عمل عن بُعد مخصصة للمنشآت الصحية</h2>
+            </div>
+            <div className="svc-block__body" data-reveal>
+              <p className="svc-block__lead">تصمم ميلاسيرف فريقك عن بُعد وفق احتياجات منشأتك الصحية، من تحديد الأدوار والمهارات وساعات العمل إلى استقطاب الكفاءات وتدريبها وإدارة عملياتها اليومية، ضمن إجراءاتك ومؤشرات الأداء المتفق عليها.</p>
+              <div className="includes includes--cols">
+                <h3>أدوار يمكن جمعها ضمن فريق واحد</h3>
+                <ul>
+                  <li>دعم المرضى: التعامل مع الاستفسارات ومتابعة الطلبات وفق الإجراءات المعتمدة.</li>
+                  <li>إدارة المواعيد: تنظيم الحجوزات والتأكيدات والتعديلات ومتابعة المواعيد.</li>
+                  <li>خدمات المرضى: تنسيق الخدمات ومتابعة الطلبات مع الأقسام المعنية.</li>
+                  <li>الجودة والمتابعة: مراقبة الالتزام بالإجراءات وتقييم جودة الأداء.</li>
+                  <li>تحليل البيانات ومؤشرات الأداء: تنظيم البيانات التشغيلية وتحليلها وإعداد التقارير.</li>
+                  <li>دعم برامج الرعاية والامتثال: متابعة المهام الإدارية والتشغيلية وفق نطاق المسؤوليات المحدد.</li>
+                  <li>المحاسبة: متابعة الفواتير والمستحقات وتسوية الحسابات وإعداد التقارير المالية الدورية.</li>
+                </ul>
+              </div>
+              <Link className="link-more" to="/services/custom-remote-teams">
+                اكتشف الخدمة<span className="visually-hidden">: فرق العمل عن بُعد المخصصة</span>
+              </Link>
             </div>
           </div>
         </section>

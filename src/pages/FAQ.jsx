@@ -464,23 +464,28 @@ export default function FAQ({ initialLang = 'ar' }) {
             </div>
           )}
 
-          {/* ================= BOTTOM CTA BANNER ================= */}
-          <div className="faq-bottom-cta">
+        </div>
+      </section>
+
+      <section className="section" id="contact">
+        <div className="container">
+          {/* ================= DEFAULT FINAL CTA ================= */}
+          <div className="cta" data-reveal>
             <div className="row align-items-center gy-4 position-relative">
               <div className="col-lg-7">
-                <span className="faq-bottom-cta__tag">{content.ctaEyebrow}</span>
-                <h3>{content.ctaTitleQuestion}<br />{content.ctaTitleFollowup}</h3>
+                <span className="cta-tag">{content.ctaEyebrow}</span>
+                <h2>{content.ctaTitleQuestion}<br />{content.ctaTitleFollowup}</h2>
                 <p>{content.ctaDesc}</p>
               </div>
-              <div className="col-lg-5">
-                <div className="faq-bottom-cta__actions">
+              <div className="col-lg-5 text-lg-end">
+                <div className="cta__actions">
                   <a
                     className="btn btn-brand-light btn-lg"
-                    href="https://calendly.com/Milaserv"
+                    href="https://calendly.com/milaserv"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {content.ctaPrimary}
+                    <i className="bi bi-calendar-check"></i> {content.ctaPrimary}
                   </a>
                   <Link className="btn btn-brand btn-lg" to={lang === 'en' ? '/en/contact' : '/contact'}>
                     {content.ctaSecondary}

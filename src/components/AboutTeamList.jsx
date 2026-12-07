@@ -15,7 +15,7 @@ const leadersData = [
     briefAr:
       'يقود الرؤية الاستراتيجية والتوسع التشغيلي لمنظومة ميلاسيرف لضمان نمو مستدام ورفع كفاءة الخدمات المقدمة للمنشآت الصحية والشركاء.',
     briefEn:
-      'Leads strategic vision and operational scaling across MilaServ to drive sustainable growth and high-standard healthcare operations.',
+      'Leads strategic vision and operational scaling across Milaserv to drive sustainable growth and high-standard healthcare operations.',
     img: publicAsset('Images/Mostafa Sleem.png'),
   },
   {
@@ -50,7 +50,7 @@ const leadersData = [
   },
   {
     id: 'hr',
-    index: '05',
+    index: '04',
     nameAr: 'أ/ أسامة الجندي',
     nameEn: 'Mr. Osama Elgendy',
     roleAr: 'مدير الموارد البشرية (Human Resources Manager)',
@@ -65,7 +65,7 @@ const leadersData = [
   },
   {
     id: 'commercial',
-    index: '06',
+    index: '05',
     nameAr: 'م/ مُحمد عزيز',
     nameEn: 'Mr. Mohamed Aziz',
     roleAr: 'المدير التجاري (Commercial Manager)',

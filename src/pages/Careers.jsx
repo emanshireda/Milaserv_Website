@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CAREERS_CONTENT } from '../data/careersContent';
 import EventsSlider from '../components/EventsSlider';
-import { publicAsset } from '../utils/publicAsset';
+import FinalCTA from '../components/FinalCTA';
 import '../styles/careers.css';
 
 export default function Careers({ lang = 'ar' }) {
@@ -26,7 +26,7 @@ export default function Careers({ lang = 'ar' }) {
       <header
         className="cr-hero"
         style={{
-          backgroundImage: `linear-gradient(115deg, rgba(7, 24, 44, 0.90) 30%, rgba(11, 100, 118, 0.65) 50%, rgba(8, 25, 44, 0.95) 100%), url("${publicAsset('Images/HeroSvc.png')}")`,
+          backgroundImage: `linear-gradient(115deg, rgba(7, 24, 44, 0.90) 30%, rgba(11, 100, 118, 0.65) 50%, rgba(8, 25, 44, 0.95) 100%), url("https://images.unsplash.com/photo-1764810815228-b7f9432eec5c?auto=format&fit=crop&w=1600&q=80")`,
         }}
       >
         <span className="cr-blob cr-blob--a" aria-hidden="true" />
@@ -164,6 +164,8 @@ export default function Careers({ lang = 'ar' }) {
           <EventsSlider lang={lang} labels={c.events} />
         </div>
       </section>
+
+      <FinalCTA />
     </div>
   );
 }
