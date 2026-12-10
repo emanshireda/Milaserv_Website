@@ -12,13 +12,13 @@ const HEROES = [
     description: 'Milaserv builds, trains, and manages dedicated remote teams around your systems and procedures. From patient communications and insurance administration to sales and digital services, we help healthcare organisations across the Gulf work more efficiently, ease daily workloads, and deliver a better experience for patients and customers.',
   },
   {
-    image: 'Images/HeroBG2.png',
+    image: 'Images/Hero2.jpg',
     eyebrow: 'Tangible Results, Proven Performance',
     title: ['SAR 1.5 billion in total revenue', 'for one of our clients over four years'],
     description: 'Through a dedicated telesales team and seamless CRM integration, we helped one of our healthcare clients grow revenue from SAR 100 million to SAR 800 million in just four years.',
   },
   {
-    image: 'Images/HeroBG3.png',
+    image: 'Images/Hero3.jpg',
     eyebrow: 'Fully Integrated Operational services',
     title: ['Everything Your Healthcare Facility Needs', 'In One System'],
     description: 'From customer care management and insurance operations to CRM and digital marketing, we provide specialized teams and connected solutions that adapt to your facility\'s needs and drive efficiency at every stage of operation.',
