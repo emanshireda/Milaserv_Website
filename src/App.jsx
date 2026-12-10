@@ -11,6 +11,8 @@ import CrmLoyaltyPage from './pages/CrmLoyaltyPage';
 import TelesalesPage from './pages/TelesalesPage';
 import EcommerceOperationsPage from './pages/EcommerceOperationsPage';
 import CustomRemoteTeamsPage from './pages/CustomRemoteTeamsPage';
+import DigitalMarketingPage from './pages/DigitalMarketingPage';
+import TelehealthPage from './pages/TelehealthPage';
 import About from './pages/About';
 import ContactForm from './components/ContactForm';
 import HomeEn from './pages/HomeEn';
@@ -30,14 +32,6 @@ function Layout() {
   const isContactPage = pathname === '/contact' || pathname === '/en/contact';
   const isFaqPage = pathname === '/faq' || pathname === '/en/faq';
   const isCareersPage = pathname === '/careers' || pathname === '/en/careers';
-  const isStandaloneServicePage =
-    pathname === '/services/custom-remote-teams' ||
-    pathname === '/en/services/custom-remote-teams' ||
-    pathname === '/services/telesales' ||
-    pathname === '/en/services/telesales' ||
-    pathname === '/services/e-commerce' ||
-    pathname === '/en/services/e-commerce';
-
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'ar';
     document.documentElement.dir = isEnglish ? 'ltr' : 'rtl';
@@ -91,7 +85,7 @@ function Layout() {
       <Navbar />
       <main id="main" tabIndex="-1">
         <Outlet />
-        {!isContactPage && !isFaqPage && !isCareersPage && !isStandaloneServicePage && <FinalCTA />}
+        {!isContactPage && !isFaqPage && !isCareersPage && <FinalCTA />}
       </main>
       <Footer />
     </>
@@ -121,6 +115,10 @@ export default function App() {
           <Route path="/en/services/e-commerce" element={<EcommerceOperationsPage initialLang="en" />} />
           <Route path="/services/custom-remote-teams" element={<CustomRemoteTeamsPage initialLang="ar" />} />
           <Route path="/en/services/custom-remote-teams" element={<CustomRemoteTeamsPage initialLang="en" />} />
+          <Route path="/services/digital-marketing" element={<DigitalMarketingPage initialLang="ar" />} />
+          <Route path="/en/services/digital-marketing" element={<DigitalMarketingPage initialLang="en" />} />
+          <Route path="/services/telehealth" element={<TelehealthPage initialLang="ar" />} />
+          <Route path="/en/services/telehealth" element={<TelehealthPage initialLang="en" />} />
           <Route path="/en/contact" element={<ContactForm />} />
           <Route path="/en/about" element={<AboutEn />} />
           <Route path="/sectors" element={<Sectors />} />

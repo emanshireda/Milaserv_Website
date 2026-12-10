@@ -8,8 +8,8 @@ const SERVICES_LINKS_AR = [
   { to: '/services/crm-loyalty', label: 'إدارة علاقات المرضى وبرامج الولاء' },
   { to: '/services/telesales', label: 'فرق مبيعات هاتفية' },
   { to: '/services/e-commerce', label: 'إدارة عمليات التجارة الإلكترونية' },
-  { to: '/services#svc-6', label: 'التسويق الرقمي' },
-  { to: '/services#svc-7', label: 'الاستشارات الطبية عن بُعد' },
+  { to: '/services/digital-marketing', label: 'التسويق الرقمي' },
+  { to: '/services/telehealth', label: 'الاستشارات الطبية عن بُعد' },
   { to: '/services/custom-remote-teams', label: 'فرق العمل عن بُعد المخصصة' },
 ];
 
@@ -19,8 +19,8 @@ const SERVICES_LINKS_EN = [
   { to: '/en/services/crm-loyalty', label: 'Customer Relationships & Loyalty' },
   { to: '/en/services/telesales', label: 'Telesales Teams' },
   { to: '/en/services/e-commerce', label: 'E-commerce Operations' },
-  { to: '/en/services#svc-6', label: 'Digital Marketing' },
-  { to: '/en/services#svc-7', label: 'Telehealth Operations & Support' },
+  { to: '/en/services/digital-marketing', label: 'Digital Marketing' },
+  { to: '/en/services/telehealth', label: 'Telehealth Operations & Support' },
   { to: '/en/services/custom-remote-teams', label: 'Custom Remote Teams' },
 ];
 

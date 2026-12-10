@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import '../styles/faq.css';
 import '../styles/service-detail.css';
+import { publicAsset } from '../utils/publicAsset';
 
 const CONTENT = {
   ar: {
@@ -187,7 +188,7 @@ export default function CustomRemoteTeamsPage({ initialLang }) {
       <section
         className="page-hero svc-detail-hero"
         id="top"
-        style={{ '--hero-bg': 'url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85")' }}
+        style={{ '--hero-bg': `url("${publicAsset('Images/remoteteams.jpg')}")` }}
       >
         <div className="page-hero__glow" aria-hidden="true" />
         <div className="faq-topo-layer" aria-hidden="true" />

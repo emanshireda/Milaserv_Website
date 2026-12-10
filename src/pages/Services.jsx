@@ -254,7 +254,7 @@ export default function Services() {
                   <li>إنتاج الفيديو</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: التسويق الرقمي للمنشآت الصحية</span></a>
+              <Link className="link-more" to="/services/digital-marketing">اكتشف الخدمة<span className="visually-hidden">: التسويق الرقمي للمنشآت الصحية</span></Link>
             </div>
           </div>
         </section>
@@ -280,7 +280,7 @@ export default function Services() {
                   <li>أطباء مرخّصين وفقًا لاحتياجات المنشأة ونطاق الخدمة</li>
                 </ul>
               </div>
-              <a className="link-more" href="#contact">اكتشف الخدمة<span className="visually-hidden">: إدارة خدمات الاستشارات الطبية عن بُعد</span></a>
+              <Link className="link-more" to="/services/telehealth">اكتشف الخدمة<span className="visually-hidden">: إدارة خدمات الاستشارات الطبية عن بُعد</span></Link>
             </div>
           </div>
         </section>
