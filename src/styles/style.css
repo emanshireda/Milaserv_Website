@@ -986,15 +986,14 @@ a {
 /* Headings & Body Text */
 .svc-bento-card h3 {
   color: var(--navy);
-  min-height: calc(2 * 1.3em);
-  margin-bottom: 0;
+  margin-bottom: 0.5rem;
 }
 
 .svc-bento-card p {
   color: var(--muted);
   font-size: 0.95rem;
   min-height: calc(2 * 1.3em);
-  margin-top: 0.5rem;
+  margin-top: 0;
   margin-bottom: 4px;
 }
 
