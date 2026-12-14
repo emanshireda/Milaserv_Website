@@ -2,6 +2,16 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 
+const SOCIAL_LINKS = [
+  { name: 'WhatsApp', href: 'https://wa.me/201055577579', icon: 'bi-whatsapp' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/milaserv-company/', icon: 'bi-linkedin' },
+  { name: 'Instagram', href: 'https://www.instagram.com/milaserv.eg/', icon: 'bi-instagram' },
+  { name: 'X', href: 'https://x.com/milaserv', icon: 'bi-twitter-x' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@Milaserv', icon: 'bi-youtube' },
+  { name: 'Snapchat', href: 'https://www.snapchat.com/@milaserv.eg', icon: 'bi-snapchat' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@milaserv.eg?is_from_webapp=1&sender_device=pc', icon: 'bi-tiktok' },
+];
+
 export default function Footer() {
   const { pathname } = useLocation();
   const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
@@ -67,20 +77,21 @@ export default function Footer() {
           <h2 className="footer__h">{isEnglish ? 'Contact Us' : 'تواصل معنا'}</h2>
           <ul>
             <li><a href="https://calendly.com/milaserv" target="_blank" rel="noopener">{isEnglish ? 'Book a Consultation' : 'احجز استشارة'}</a></li>
-            <li><a href="https://wa.me/201055577579" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.linkedin.com/company/milaserv-company/" target="_blank" rel="noopener">LinkedIn</a>
-            </li>
-            <li><a href="https://www.instagram.com/milaserv.eg/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://x.com/milaserv" target="_blank" rel="noopener">X</a></li>
-            <li><a href="https://www.youtube.com/@Milaserv" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="https://www.snapchat.com/@milaserv.eg" target="_blank" rel="noopener">Snapchat</a></li>
-            <li><a href="https://www.tiktok.com/@milaserv.eg?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+          <ul className="footer__socials">
+            {SOCIAL_LINKS.map(({ name, href, icon }) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
+                  <i className={`bi ${icon}`} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
       <div className="footer__bottom">
-        <p className="footer__legal">© <span id="year">{currentYear}</span> {isEnglish ? 'Milaserv. All rights reserved.' : 'ميلاسيرف. جميع الحقوق محفوظة.'}</p>
-        <div className="footer__language" aria-label="Language">
+        <p className="footer__legal" dir={isEnglish ? 'ltr' : 'rtl'}>© <span id="year">{currentYear}</span> {isEnglish ? 'Milaserv. All rights reserved.' : 'ميلاسيرف. جميع الحقوق محفوظة.'}</p>
+        <div className="footer__language" dir={isEnglish ? 'ltr' : 'rtl'} aria-label="Language">
           <Link to={isEnglish ? alternatePath : pathname} className={!isEnglish ? 'is-active' : ''}>عربي</Link>
           <Link to={isEnglish ? pathname : alternatePath} className={isEnglish ? 'is-active' : ''}>EN</Link>
         </div>

@@ -2002,6 +2002,130 @@ a {
   gap: 8px;
 }
 
+.footer ul.footer__socials {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 0;
+}
+
+.footer__socials li {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.footer__socials a {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform .2s, filter .2s;
+}
+
+.footer__socials i {
+  color: #fff;
+  line-height: 1;
+}
+
+.footer__socials a[aria-label="WhatsApp"] {
+  background: #25D366;
+}
+
+.footer__socials a[aria-label="LinkedIn"] {
+  background: #0A66C2;
+}
+
+.footer__socials a[aria-label="LinkedIn"] i {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  background: #fff;
+  color: #0A66C2;
+  font-size: .9rem;
+  line-height: 1;
+}
+
+.footer__socials a[aria-label="Instagram"] {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+.footer__socials a[aria-label="X"],
+.footer__socials a[aria-label="TikTok"] {
+  background: #000;
+}
+
+.footer__socials a[aria-label="YouTube"] {
+  background: #FF0000;
+}
+
+.footer__socials a[aria-label="Snapchat"] {
+  background: #FFFC00;
+}
+
+.footer__socials a[aria-label="Snapchat"] i {
+  color: #000;
+}
+
+.footer__socials a[aria-label="TikTok"] i {
+  filter: drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55);
+}
+
+.footer .footer__socials a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.footer__socials a:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 3px;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer ul.footer__socials {
+    gap: 4px;
+  }
+
+  .footer__socials a {
+    width: 26px;
+    height: 26px;
+    font-size: .82rem;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .footer ul.footer__socials {
+    gap: 4px;
+  }
+
+  .footer__socials a {
+    width: 32px;
+    height: 32px;
+    font-size: .88rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .footer ul.footer__socials {
+    gap: 4px;
+  }
+
+  .footer__socials a {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 .footer a {
   color: var(--on-dark);
   transition: color .2s;
