@@ -12,7 +12,6 @@ export default function Careers({ lang = 'ar' }) {
   const c = CAREERS_CONTENT[lang];
   const base = lang === 'en' ? '/en' : '';
   const rtl = c.dir === 'rtl';
-  const [openValue, setOpenValue] = useState(null);
   const [dept, setDept] = useState('ALL');
 
   const departments = ['ALL', ...Array.from(new Set(c.jobs.items.map((j) => j.department)))];
@@ -45,7 +44,7 @@ export default function Careers({ lang = 'ar' }) {
         </div>
       </header>
 
-      {/* 2. OUR VALUES: hidden cards */}
+      {/* 2. OUR VALUES */}
       <section className="cr-section cr-values" id="values">
         <div className="container">
           <div className="cr-head" data-reveal>
@@ -54,31 +53,16 @@ export default function Careers({ lang = 'ar' }) {
             <p className="cr-hint"><i className="bi bi-hand-index-thumb" aria-hidden="true" /> {c.values.hint}</p>
           </div>
           <div className="cr-values__grid">
-            {c.values.items.map((v, i) => {
-              const open = openValue === i;
-              return (
-                <button
-                  type="button"
-                  key={v.title}
-                  className={`cr-vcard ${open ? 'is-open' : ''}`}
-                  aria-expanded={open}
-                  onClick={() => setOpenValue(open ? null : i)}
-                  onBlur={() => open && setOpenValue(null)}
-                  data-reveal
-                >
-                  <span className="cr-vcard__num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="cr-vcard__front">
-                    <i className={`bi ${v.icon} cr-vcard__icon`} aria-hidden="true" />
-                    <span className="cr-vcard__title">{v.title}</span>
-                    <span className="cr-vcard__plus" aria-hidden="true"><i className="bi bi-plus-lg" /></span>
-                  </span>
-                  <span className="cr-vcard__reveal">
-                    <span className="cr-vcard__rtitle">{v.title}</span>
-                    <span className="cr-vcard__desc">{v.desc}</span>
-                  </span>
-                </button>
-              );
-            })}
+            {c.values.items.map((v, i) => (
+              <article className="cr-vcard" key={v.title} data-reveal>
+                <span className="cr-vcard__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cr-vcard__front">
+                  <i className={`bi ${v.icon} cr-vcard__icon`} aria-hidden="true" />
+                  <span className="cr-vcard__title">{v.title}</span>
+                  <span className="cr-vcard__desc">{v.desc}</span>
+                </span>
+              </article>
+            ))}
           </div>
         </div>
       </section>

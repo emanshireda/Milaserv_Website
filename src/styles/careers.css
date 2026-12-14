@@ -215,30 +215,49 @@
 
 .cr-vcard {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     min-height: 300px;
-    padding: 0;
+    padding: 24px 20px;
     border: 1px solid var(--cr-line);
     border-radius: 20px;
     background: #fff;
     font: inherit;
     color: inherit;
     text-align: inherit;
-    cursor: pointer;
     overflow: hidden;
     transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s, border-color .4s, opacity .6s ease;
 }
 
-.cr-vcard:hover,
-.cr-vcard:focus-visible,
-.cr-vcard.is-open,
-.cr-vcard[data-reveal].is-visible:hover,
-.cr-vcard[data-reveal].is-visible.is-open {
+.cr-vcard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(165deg, var(--cr-teal) 0%, var(--cr-navy) 100%);
+    clip-path: circle(0% at 100% 100%);
+    pointer-events: none;
+    transition: clip-path .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.careers-page[dir="rtl"] .cr-vcard::before {
+    clip-path: circle(0% at 0% 100%);
+}
+
+.cr-values__grid .cr-vcard:hover {
     transform: translateY(-8px);
     border-color: var(--cr-teal);
     box-shadow: 0 24px 44px rgba(11, 35, 64, .16);
-    outline: none;
+}
+
+.cr-vcard:hover::before {
+    clip-path: circle(150% at 100% 100%);
+}
+
+.careers-page[dir="rtl"] .cr-vcard:hover::before {
+    clip-path: circle(150% at 0% 100%);
 }
 
 .cr-vcard__num {
@@ -253,14 +272,13 @@
 }
 
 .cr-vcard__front {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    flex: 1;
     gap: 14px;
-    padding: 24px 20px;
-    transition: opacity .35s, transform .45s;
+    padding-top: 40px;
 }
 
 .cr-vcard__icon {
@@ -272,8 +290,18 @@
     background: var(--cr-soft);
     color: var(--cr-teal);
     font-size: 1.7rem;
-    margin-bottom: auto;
+    flex: none;
     transition: transform .5s;
+}
+
+.cr-vcard:hover .cr-vcard__icon {
+    transform: rotate(-8deg) scale(1.1);
+    background: rgba(255, 255, 255, .14);
+    color: #8be9e2;
+}
+
+.cr-vcard:hover .cr-vcard__num {
+    color: #fff;
 }
 
 .cr-vcard__title {
@@ -281,74 +309,23 @@
     font-weight: 800;
     color: var(--cr-navy);
     line-height: 1.4;
+    transition: color .3s;
 }
 
-.cr-vcard__plus {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 1.5px solid var(--cr-teal);
-    color: var(--cr-teal);
-    transition: transform .4s;
-}
-
-.cr-vcard__reveal {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    padding: 24px 20px;
-    background: linear-gradient(165deg, var(--cr-teal) 0%, var(--cr-navy) 100%);
-    color: #fff;
-    clip-path: circle(0% at 100% 100%);
-    transition: clip-path .6s cubic-bezier(.2, .8, .2, 1);
-}
-
-.careers-page[dir="rtl"] .cr-vcard__reveal {
-    clip-path: circle(0% at 0% 100%);
-}
-
-.cr-vcard__rtitle {
-    font-weight: 800;
-    font-size: 1.05rem;
+.cr-vcard:hover .cr-vcard__title {
     color: #8be9e2;
 }
 
 .cr-vcard__desc {
+    display: block;
     font-size: .95rem;
     line-height: 1.85;
+    color: var(--cr-muted);
+    transition: color .3s;
+}
+
+.cr-vcard:hover .cr-vcard__desc {
     color: #e8f2f8;
-}
-
-.cr-vcard:hover .cr-vcard__reveal,
-.cr-vcard:focus-visible .cr-vcard__reveal,
-.cr-vcard.is-open .cr-vcard__reveal {
-    clip-path: circle(150% at 100% 100%);
-}
-
-.careers-page[dir="rtl"] .cr-vcard:hover .cr-vcard__reveal,
-.careers-page[dir="rtl"] .cr-vcard:focus-visible .cr-vcard__reveal,
-.careers-page[dir="rtl"] .cr-vcard.is-open .cr-vcard__reveal {
-    clip-path: circle(150% at 0% 100%);
-}
-
-.cr-vcard:hover .cr-vcard__num,
-.cr-vcard.is-open .cr-vcard__num,
-.cr-vcard:focus-visible .cr-vcard__num {
-    color: #fff;
-}
-
-.cr-vcard:hover .cr-vcard__icon {
-    transform: rotate(-8deg) scale(1.1);
-}
-
-.cr-vcard:hover .cr-vcard__plus,
-.cr-vcard.is-open .cr-vcard__plus {
-    transform: rotate(90deg);
 }
 
 /* ---------- build your future ---------- */
@@ -737,10 +714,18 @@
     }
 
     .cr-vcard,
-    .cr-vcard__reveal,
+    .cr-vcard__icon,
+    .cr-vcard::before,
+    .cr-vcard__title,
+    .cr-vcard__desc,
     .cr-gain__item,
     .cr-job,
     .cr-event {
         transition: none;
+    }
+
+    .cr-values__grid .cr-vcard:hover,
+    .cr-vcard:hover .cr-vcard__icon {
+        transform: none;
     }
 }

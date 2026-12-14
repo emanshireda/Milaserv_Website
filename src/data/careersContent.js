@@ -17,7 +17,7 @@ export const CAREERS_CONTENT = {
     values: {
       tag: 'قيمنا',
       title: 'ما نؤمن به يحدد طريقة عملنا',
-      hint: 'مرّر على البطاقة أو المسها لتكتشف القيمة',
+      hint: 'المبادئ التي توجه طريقة عملنا',
       items: [
         { icon: 'bi-stars', title: 'التميز في خدمة العملاء', desc: 'نضع عملاءنا في صميم أعمالنا، ونسعى دائمًا إلى فهم احتياجاتهم وتقديم خدمات تتجاوز توقعاتهم.' },
         { icon: 'bi-hand-thumbs-up-fill', title: 'الاحترام', desc: 'نعزز ثقافة الاحترام المتبادل على جميع المستويات المؤسسية، وفي كافة تعاملاتنا مع الزملاء والقيادات والعملاء.' },
@@ -75,7 +75,7 @@ export const CAREERS_CONTENT = {
     values: {
       tag: 'Our Values',
       title: 'What we believe shapes how we work',
-      hint: 'Hover or tap a card to reveal the value',
+      hint: 'The principles that guide how we work',
       items: [
         { icon: 'bi-stars', title: 'Customer Excellence', desc: 'We put our customers at the heart of everything we do, striving to understand their needs and exceed their expectations.' },
         { icon: 'bi-hand-thumbs-up-fill', title: 'Respect', desc: 'We foster a culture of mutual respect across all levels of the organization, in every interaction with colleagues, leaders, and clients.' },
