@@ -836,7 +836,7 @@ a {
 
 .svc-bento-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -844,6 +844,7 @@ a {
 .svc-bento-title-box {
   background: transparent;
   padding: 24px 12px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -900,6 +901,7 @@ a {
   border: 1px solid rgba(1, 183, 172, 0.2);
   border-radius: 16px;
   padding: 36px 28px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -992,7 +994,7 @@ a {
   color: var(--muted);
   font-size: 0.95rem;
   min-height: calc(2 * 1.3em);
-  margin-top: -14px;
+  margin-top: 0.5rem;
   margin-bottom: 4px;
 }
 
@@ -1014,9 +1016,15 @@ a {
 
 
 /* Responsive Grid Breakpoints */
-@media (max-width: 1199.98px) {
+@media (max-width: 1399.98px) {
   .svc-bento-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .svc-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .svc-bento-title-box {
