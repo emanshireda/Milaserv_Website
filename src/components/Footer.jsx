@@ -48,7 +48,10 @@ export default function Footer() {
         <div className="col-lg-4">
           <Link className="brand" to={`${base}/#top`}><img src={publicAsset('Images/Logo1.png')} alt={isEnglish ? 'Milaserv' : 'ميلاسيرف'} width="34"
               height="34"/><span>Milaserv</span></Link>
-          <p className="mt-3">{isEnglish ? 'Your partner for managed healthcare operations.' : 'شريكك في تعهيد وإدارة الخدمات التشغيلية للقطاع الصحي.'}</p>
+          <p className="mt-3"><strong>{isEnglish ? 'Your partner for managed healthcare operations.' : 'شريكك في تعهيد وإدارة الخدمات التشغيلية للقطاع الصحي.'}</strong></p>
+          <p>{isEnglish
+            ? 'We help healthcare organisations across the Gulf improve operational efficiency and enhance customer experience, with specialist remote teams that work as an extension of your team.'
+            : 'نساعد المنشآت الصحية في الخليج على رفع كفاءة التشغيل وتحسين تجربة العملاء، بفرق متخصصة عن بعد تعمل كامتداد لفريقك.'}</p>
         </div>
         <div className="col-6 col-lg-2">
           <h2 className="footer__h">{isEnglish ? 'Pages' : 'الصفحة'}</h2>
