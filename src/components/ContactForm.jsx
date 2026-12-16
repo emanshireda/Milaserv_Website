@@ -4,22 +4,22 @@ import './ContactForm.css';
 
 const AVAILABLE_SERVICES_AR = [
   'خدمة العملاء ومراكز الاتصال',
-  'المبيعات الهاتفية',
-  'إدارة التجارة الإلكترونية',
+  'إدارة العمليات التأمينية',
   'إدارة علاقات المرضى وبرامج الولاء',
-  'ضمان الجودة واختبار الأنظمة',
-  'تصميم الجرافيك ومونتتاج الفيديو',
-  'حلول مخصصة',
+  'فرق مبيعات هاتفية',
+  'إدارة عمليات التجارة الإلكترونية',
+  'التسويق الرقمي',
+  'الاستشارات الطبية عن بُعد',
 ];
 
 const AVAILABLE_SERVICES_EN = [
   'Customer Service & Contact Centres',
-  'Telesales',
+  'Medical Insurance Administration',
+  'Patient Relationships & Loyalty Programmes',
+  'Patient Outreach & Telesales',
   'E-commerce Operations',
-  'Patient Relationships & Loyalty',
-  'Quality Assurance & System Testing',
-  'Graphic Design & Video Editing',
-  'Custom Solutions',
+  'Digital Marketing',
+  'Telehealth Services & Support',
 ];
 
 const FACILITY_TYPES_AR = ['مستشفى', 'مجمع طبي', 'عيادة خاصة', 'مختبر طبي', 'صيدلية', 'منصة رعاية صحية', 'أخرى'];
@@ -106,6 +106,7 @@ export default function ContactForm() {
   return (
     <section className="section contact-form-section" id="contact" dir={isEnglish ? 'ltr' : 'rtl'}>
       <div className="container">
+        <h1 className="visually-hidden">{isEnglish ? 'Contact Milaserv' : 'تواصل مع ميلاسيرف'}</h1>
         <div className="contact-form-wrapper" data-reveal>
           <div className="contact-form__head">
             <span className="contact-tag">{isEnglish ? 'Contact Us' : 'تواصل معنا'}</span>

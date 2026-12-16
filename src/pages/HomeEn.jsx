@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 import PartnerLogos from '../components/PartnerLogos';
 import ReviewsSection from '../components/ReviewsSection';
+import { INSURANCE_CLAIMS_ACCEPTANCE_RATE } from '../utils/homeStats';
 
 const HEROES = [
   {
@@ -87,7 +88,7 @@ const SECTORS = [
 ];
 
 function AnimatedNumber({ value, decimals = 0 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(value);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -181,7 +182,7 @@ export default function HomeEn() {
             <li><div><b><AnimatedNumber value={4} /></b><span> years</span></div><p>serving the Gulf market.</p></li>
             <li><div><b><AnimatedNumber value={15} /></b><span> million</span></div><p>interactions a year.</p></li>
             <li><div><b><AnimatedNumber value={4.7} decimals={1} /></b><span>/5</span></div><p>average customer satisfaction.</p></li>
-            <li><div><b><AnimatedNumber value={96} /></b><span>%</span></div><p>insurance claims acceptance rate.</p></li>
+            <li><div><b><AnimatedNumber value={INSURANCE_CLAIMS_ACCEPTANCE_RATE} /></b><span>%</span></div><p>insurance claims acceptance rate.</p></li>
           </ul>
         </div>
       </div>

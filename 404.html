@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الصفحة غير موجودة | ميلاسيرف</title>
+    <meta name="description" content="تعذر العثور على الصفحة المطلوبة في موقع ميلاسيرف." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { --navy:#0b2340; --teal:#078b86; --white:#fff; --muted:#64748b; }
+      * { box-sizing:border-box; }
+      body { margin:0; min-height:100vh; font-family:"IBM Plex Sans Arabic","Segoe UI",Arial,sans-serif; color:var(--navy); background:#f5f9f8; }
+      a { color:inherit; }
+      .header { background:var(--navy); height:76px; display:flex; align-items:center; }
+      .container { width:min(1120px,calc(100% - 40px)); margin-inline:auto; }
+      .brand { display:inline-flex; min-height:44px; align-items:center; gap:10px; color:#fff; font-size:1.25rem; font-weight:700; text-decoration:none; }
+      .brand img { width:42px; height:42px; object-fit:contain; }
+      main { min-height:calc(100vh - 210px); display:grid; place-items:center; padding:64px 0; text-align:center; }
+      .error-box { max-width:680px; }
+      .code { color:var(--teal); font-size:1rem; font-weight:800; letter-spacing:.12em; }
+      h1 { margin:12px 0 16px; font-size:clamp(2rem,6vw,3.25rem); line-height:1.25; }
+      p { margin:8px 0; color:var(--muted); }
+      p[lang="en"] { direction:ltr; }
+      .home-link { display:inline-flex; min-height:44px; align-items:center; justify-content:center; margin-top:24px; padding:10px 22px; border-radius:999px; background:var(--teal); color:#fff; font-weight:700; text-decoration:none; }
+      footer { min-height:134px; display:flex; align-items:center; background:var(--navy); color:#fff; }
+      footer .container { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+      footer p { color:#dbe7ef; margin:0; }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="/" aria-label="Milaserv">
+          <img src="/Images/Logo.png" alt="" />
+          <span>Milaserv</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <div class="error-box">
+          <span class="code">404</span>
+          <h1>عذراً، لم نتمكن من العثور على الصفحة</h1>
+          <p lang="en">Sorry, we could not find the page.</p>
+          <a class="home-link" href="/">العودة إلى الرئيسية</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container">
+        <a class="brand" href="/" aria-label="Milaserv"><img src="/Images/Logo1.png" alt="" /><span>Milaserv</span></a>
+        <p>© ميلاسيرف. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+  </body>
+</html>

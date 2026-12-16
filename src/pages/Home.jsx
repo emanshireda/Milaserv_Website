@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { publicAsset } from '../utils/publicAsset';
 import PartnerLogos from '../components/PartnerLogos';
 import ReviewsSection from '../components/ReviewsSection';
+import { INSURANCE_CLAIMS_ACCEPTANCE_RATE } from '../utils/homeStats';
 
 const HERO_BANNERS = [
     {
@@ -31,7 +32,13 @@ const HERO_BANNERS = [
 
 // Reusable Counter Component for Metrics
 function Counter({ target, decimals = 0 }) {
-    const [displayValue, setDisplayValue] = useState('0');
+    const [displayValue, setDisplayValue] = useState(
+        new Intl.NumberFormat('ar-EG', {
+            numberingSystem: 'latn',
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+        }).format(target)
+    );
     const [hasAnimated, setHasAnimated] = useState(false);
     const elementRef = useRef(null);
 
@@ -310,7 +317,7 @@ export default function Home() {
                             <p>متوسط رضا العملاء.</p>
                         </li>
                         <li>
-                            <div><Counter target={96} /><span>%</span></div>
+                            <div><Counter target={INSURANCE_CLAIMS_ACCEPTANCE_RATE} /><span>%</span></div>
                             <p>نسبة قبول المطالبات التأمينية.</p>
                         </li>
                     </ul>

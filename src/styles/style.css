@@ -2962,3 +2962,24 @@ a.btn,
     padding-inline: 7px !important;
   }
 }
+
+.footer ul:not(.footer__socials) a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.link-more {
+  min-height: 44px;
+  align-items: center;
+}
+
+.essay-card__body .link-more,
+.svc-bento-card .link-more {
+  display: inline-flex;
+}
+
+html[lang="en"] .essays-header__title h2 {
+  color: var(--navy);
+}
